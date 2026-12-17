@@ -29,6 +29,22 @@
     color: var(--ink-800);
     font-family: 'Nunito', system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  canvas {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  article {
+    user-select: text;
+    -webkit-user-select: text;
   }
 }
 
