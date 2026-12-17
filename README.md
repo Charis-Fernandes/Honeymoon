@@ -68,10 +68,3 @@ This repo includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml
 If you want to keep your photos and letters in a **Private** repo:
 - Push to a private GitHub repo and import it at [vercel.com/new](https://vercel.com/new), or run `npx vercel --prod` from the project root.
 
----
-
-## Commercial / Paywall Notes
-
-If you decide to turn this into a paid personalized gift service:
-- Because all text, photos, and music are isolated in `src/config/tripData.ts`, `public/photos/`, and `public/music/`, you can generate custom builds per customer—or move `tripData` into a hosted JSON/Supabase record behind a Stripe checkout flow.
-- Keep `All Rights Reserved` (or a custom commercial license) if you do not want others redistributing your customized assets or scenes.
