@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="flowerSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="45%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#flowerSky)"/>
+  <circle cx="480" cy="90" r="46" fill="#fef08a" opacity="0.9"/>
+  <path d="M0 240 Q180 200 320 235 T600 220 L600 400 L0 400 Z" fill="#a855f7" opacity="0.65"/>
+  <path d="M0 275 Q220 245 400 275 T600 260 L600 400 L0 400 Z" fill="#7e22ce" opacity="0.75"/>
+  <path d="M0 320 Q200 300 600 325 L600 400 L0 400 Z" fill="#e11d48" opacity="0.75"/>
+  <text x="300" y="372" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="22">Isparta Lavender &amp; Konya Tulips</text>
+</svg>

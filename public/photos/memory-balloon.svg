@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="capSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b84d7"/>
+      <stop offset="55%" stop-color="#dda3c7"/>
+      <stop offset="100%" stop-color="#f9c8a2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#capSky)"/>
+  <path d="M0 320 Q150 280 300 305 T600 295 L600 400 L0 400 Z" fill="#406099"/>
+  <path d="M0 345 Q180 325 380 340 T600 335 L600 400 L0 400 Z" fill="#587b6f"/>
+  <g transform="translate(300,145)">
+    <path d="M-55 -10 C-55 -70 55 -70 55 -10 C55 25 20 55 15 65 L-15 65 C-20 55 -55 25 -55 -10 Z" fill="#4b6d9e"/>
+    <path d="M-25 -10 C-25 -65 25 -65 25 -10 C25 25 10 55 8 65 L-8 65 C-10 55 -25 25 -25 -10 Z" fill="#f7e1c0"/>
+    <rect x="-12" y="75" width="24" height="18" rx="3" fill="#a47148"/>
+  </g>
+  <text x="300" y="378" text-anchor="middle" fill="#fffaf0" font-family="Georgia, serif" font-size="22">Sunrise over Göreme, Cappadocia</text>
+</svg>

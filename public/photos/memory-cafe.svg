@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="cafeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="55%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#cafeBg)"/>
+  <path d="M0 65 Q150 110 300 70 T600 65" stroke="#fffaf0" stroke-width="2.5" fill="none" opacity="0.85"/>
+  <circle cx="90" cy="82" r="7" fill="#fef08a"/>
+  <circle cx="210" cy="89" r="7" fill="#fde047"/>
+  <circle cx="330" cy="72" r="7" fill="#fef08a"/>
+  <circle cx="470" cy="84" r="7" fill="#fde047"/>
+  <ellipse cx="300" cy="315" rx="170" ry="38" fill="#b4653d"/>
+  <ellipse cx="300" cy="308" rx="170" ry="35" fill="#d98b5f"/>
+  <g transform="translate(225,220)">
+    <ellipse cx="22" cy="76" rx="30" ry="8" fill="#fffaf0"/>
+    <path d="M8 20 Q18 45 8 72 L36 72 Q26 45 36 20 Z" fill="#dc2626" opacity="0.9"/>
+    <path d="M10 15 L34 15 Q26 45 36 72 L8 72 Q18 45 10 15 Z" fill="none" stroke="#fffaf0" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(335,220)">
+    <ellipse cx="22" cy="76" rx="30" ry="8" fill="#fffaf0"/>
+    <path d="M8 20 Q18 45 8 72 L36 72 Q26 45 36 20 Z" fill="#dc2626" opacity="0.9"/>
+    <path d="M10 15 L34 15 Q26 45 36 72 L8 72 Q18 45 10 15 Z" fill="none" stroke="#fffaf0" stroke-width="2.5"/>
+  </g>
+  <text x="300" y="375" text-anchor="middle" fill="#1f2740" font-family="Georgia, serif" font-size="22">Golden Afternoon Çay &amp; Baklava</text>
+</svg>

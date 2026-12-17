@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f6efe1;
+  --cream-deep: #e9dfc9;
+  --paper: #fffaf0;
+  --blush-50: #f7ece6;
+  --blush-100: #f1ddd6;
+  --blush-200: #e4bdb3;
+  --rose-400: #d96b70;
+  --rose-500: #c44b55;
+  --rose-600: #a23740;
+  --ink-800: #1f2740;
+  --ink-600: #4a5372;
+  --ink-400: #7a829e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--cream);
+    color: var(--ink-800);
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+
+/* Native modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(31, 39, 64, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}

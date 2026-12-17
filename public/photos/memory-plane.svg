@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="60%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky)"/>
+  <circle cx="480" cy="80" r="42" fill="#fffbeb" opacity="0.9"/>
+  <path d="M0 310 Q150 270 300 305 T600 290 L600 400 L0 400 Z" fill="#ffffff" opacity="0.6"/>
+  <path d="M0 345 Q200 315 420 345 T600 335 L600 400 L0 400 Z" fill="#fffaf0" opacity="0.85"/>
+  <g transform="translate(260,155) rotate(-8)">
+    <path d="M-70 10 L75 0 L90 -10 L70 18 L-65 24 Z" fill="#fffaf0" stroke="#1f2740" stroke-width="2"/>
+    <path d="M-10 8 L25 -35 L42 -35 L15 6 Z" fill="#f1ddd6" stroke="#1f2740" stroke-width="2"/>
+    <path d="M-55 15 L-72 -10 L-58 -10 L-40 14 Z" fill="#c44b55"/>
+  </g>
+  <text x="300" y="372" text-anchor="middle" fill="#1f2740" font-family="Georgia, serif" font-size="22">HAN ✈ IST • Morning Above the Clouds</text>
+</svg>
