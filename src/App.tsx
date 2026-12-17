@@ -1,17 +1,19 @@
 import { Canvas } from '@react-three/fiber';
 import {
   CalendarHeart,
+  Camera,
   Heart,
+  Images,
   Lock,
   Mail,
   Plane,
   RotateCcw,
-  Send,
   Sparkles,
 } from 'lucide-react';
 import { Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { AudioPlayer } from './components/AudioPlayer';
 import { ControlsHUD, type MovementInput } from './components/ControlsHUD';
+import { PhotoGallery, type CapturedPhoto } from './components/PhotoGallery';
 import { StoryCard, type StoryCardItem } from './components/StoryCard';
 import { tripData, type SceneId } from './config/tripData';
 import { BalloonScene } from './scenes/BalloonScene';
@@ -55,7 +57,12 @@ export function App() {
   const [cardItems, setCardItems] = useState<StoryCardItem[]>([]);
   const [cardIndex, setCardIndex] = useState(0);
 
+  const [capturedPhotos, setCapturedPhotos] = useState<CapturedPhoto[]>([]);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [shutterFlash, setShutterFlash] = useState(false);
+
   const inputRef = useRef<MovementInput>({ dx: 0, dz: 0 });
+  const canvasDomRef = useRef<HTMLCanvasElement | null>(null);
 
   const transitionTo = useCallback((nextScene: SceneId) => {
     setFading(true);
@@ -82,6 +89,38 @@ export function App() {
     setPlaySignal((s) => s + 1);
     transitionTo('plane');
   };
+
+  const handleSnapPhoto = useCallback(() => {
+    const canvas = canvasDomRef.current;
+    if (!canvas) return;
+
+    const sceneNames: Record<SceneId, string> = {
+      intro: 'Boarding Gate',
+      plane: 'Morning Flight',
+      cafe: 'Istanbul Café Date',
+      flowers: 'Turkish Flower Fields',
+      balloon: 'Cappadocia Sunrise',
+      ending: 'Cappadocia Sunrise',
+    };
+
+    try {
+      const dataUrl = canvas.toDataURL('image/png');
+      setShutterFlash(true);
+      window.setTimeout(() => setShutterFlash(false), 180);
+
+      setCapturedPhotos((prev) => [
+        ...prev,
+        {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          dataUrl,
+          sceneLabel: sceneNames[scene],
+          takenAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ]);
+    } catch {
+      // Ignore canvas capture errors
+    }
+  }, [scene]);
 
   const handleTriggerPlaneMemory = useCallback((idx: number) => {
     const mem = tripData.planeMemories[idx];
@@ -308,7 +347,15 @@ export function App() {
     <div className="relative h-full w-full overflow-hidden bg-[#f6efe1]">
       {/* Persistent 3D Canvas */}
       {scene !== 'intro' && (
-        <Canvas dpr={[1, 1.5]} shadows camera={{ fov: 50, near: 0.1, far: 160 }}>
+        <Canvas
+          dpr={[1, 1.5]}
+          shadows
+          gl={{ preserveDrawingBuffer: true }}
+          onCreated={({ gl }) => {
+            canvasDomRef.current = gl.domElement;
+          }}
+          camera={{ fov: 50, near: 0.1, far: 160 }}
+        >
           <Suspense fallback={null}>
             {scene === 'plane' && (
               <PlaneScene
@@ -398,7 +445,24 @@ export function App() {
           </div>
         )}
 
-        <div className="pointer-events-auto">
+        <div className="pointer-events-auto flex items-center gap-2">
+          {scene !== 'intro' && scene !== 'ending' && (
+            <button
+              type="button"
+              onClick={handleSnapPhoto}
+              className="flex items-center gap-1.5 rounded-full border-2 border-[#e9dfc9] bg-[#fffaf0]/95 px-3 py-1.5 text-xs font-extrabold text-[#1f2740] shadow-[0_6px_20px_rgba(31,39,64,0.1)] backdrop-blur-md transition hover:bg-[#f7ece6] active:scale-95"
+              title="Take a photo for our gallery"
+              aria-label="Take photo"
+            >
+              <Camera className="h-4 w-4 text-[#c44b55]" />
+              <span className="hidden sm:inline">Snap</span>
+              {capturedPhotos.length > 0 && (
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#c44b55] px-1 text-[10px] font-bold text-[#fffaf0]">
+                  {capturedPhotos.length}
+                </span>
+              )}
+            </button>
+          )}
           <AudioPlayer playSignal={playSignal} compact />
         </div>
       </header>
@@ -544,13 +608,16 @@ export function App() {
                 <span>Replay Journey</span>
               </button>
 
-              <a
-                href={tripData.finalLetter.replyHref}
+              <button
+                type="button"
+                onClick={() => setGalleryOpen(true)}
                 className="flex items-center gap-2 rounded-full border-b-4 border-[#87322b] bg-[#c44b55] px-5 py-2.5 text-xs font-extrabold text-[#fffaf0] shadow-md transition hover:bg-[#a23740] active:translate-y-0.5"
               >
-                <Send className="h-3.5 w-3.5" />
-                <span>{tripData.finalLetter.replyLabel}</span>
-              </a>
+                <Images className="h-3.5 w-3.5" />
+                <span>
+                  Photo Gallery{capturedPhotos.length > 0 ? ` (${capturedPhotos.length})` : ''}
+                </span>
+              </button>
             </div>
           </article>
         </main>
@@ -590,6 +657,23 @@ export function App() {
         activeIndex={cardIndex}
         onChangeIndex={setCardIndex}
         onClose={() => setCardOpen(false)}
+      />
+
+      {/* Photo Gallery & Collage Maker Modal */}
+      <PhotoGallery
+        open={galleryOpen}
+        photos={capturedPhotos}
+        onDeletePhoto={(id) =>
+          setCapturedPhotos((prev) => prev.filter((p) => p.id !== id))
+        }
+        onClose={() => setGalleryOpen(false)}
+      />
+
+      {/* Camera Shutter Flash */}
+      <div
+        className={`pointer-events-none fixed inset-0 z-40 bg-white transition-opacity duration-150 ${
+          shutterFlash ? 'opacity-75' : 'opacity-0'
+        }`}
       />
 
       {/* Warm Cream Scene Fade Overlay */}
