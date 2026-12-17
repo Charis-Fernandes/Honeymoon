@@ -55,16 +55,3 @@ npm run build
 2. **Photos:** Drop compressed `.webp` photos (~100–250 KB) into `public/photos/` and reference them as `./photos/your-photo.webp` in `src/config/tripData.ts`.
 3. **Soundtrack:** Place your compressed `.mp3` at `public/music/theme.mp3` so it plays automatically when the link is opened.
 
----
-
-## Deploying
-
-### GitHub Pages (Included)
-This repo includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) and `base: './'` in [`vite.config.ts`](vite.config.ts):
-1. Push to a **Public** GitHub repository on the `main` branch.
-2. Open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-
-### Vercel (Best for Private Repos)
-If you want to keep your photos and letters in a **Private** repo:
-- Push to a private GitHub repo and import it at [vercel.com/new](https://vercel.com/new), or run `npx vercel --prod` from the project root.
-
