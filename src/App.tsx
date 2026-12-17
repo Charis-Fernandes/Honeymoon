@@ -663,9 +663,6 @@ export function App() {
       <PhotoGallery
         open={galleryOpen}
         photos={capturedPhotos}
-        onDeletePhoto={(id) =>
-          setCapturedPhotos((prev) => prev.filter((p) => p.id !== id))
-        }
         onClose={() => setGalleryOpen(false)}
       />
 

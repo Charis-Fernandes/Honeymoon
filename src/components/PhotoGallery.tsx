@@ -1,4 +1,4 @@
-import { Camera, Download, Heart, LayoutGrid, Sparkles, Trash2, X } from 'lucide-react';
+import { Camera, Download, Heart, LayoutGrid, Sparkles, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { tripData } from '../config/tripData';
 
@@ -14,7 +14,6 @@ type CollageStyle = 'polaroid' | 'postcard' | 'scrapbook';
 interface PhotoGalleryProps {
   open: boolean;
   photos: CapturedPhoto[];
-  onDeletePhoto: (id: string) => void;
   onClose: () => void;
 }
 
@@ -174,7 +173,6 @@ async function buildCollageDataUrl(
 export function PhotoGallery({
   open,
   photos,
-  onDeletePhoto,
   onClose,
 }: PhotoGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -269,37 +267,8 @@ export function PhotoGallery({
           </div>
         ) : (
           <>
-            {/* Individual Snapshots Strip */}
-            <div className="flex gap-3 overflow-x-auto pb-2">
-              {photos.map((photo) => (
-                <div
-                  key={photo.id}
-                  className="relative w-36 shrink-0 rounded-2xl border border-[#e9dfc9] bg-[#f6efe1] p-1.5 shadow-xs"
-                >
-                  <img
-                    src={photo.dataUrl}
-                    alt={photo.sceneLabel}
-                    className="aspect-[4/3] w-full rounded-xl object-cover"
-                  />
-                  <div className="mt-1.5 flex items-center justify-between px-1">
-                    <span className="truncate text-[10px] font-bold text-[#4a5372]">
-                      {photo.sceneLabel}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onDeletePhoto(photo.id)}
-                      className="text-[#7a829e] transition hover:text-[#c44b55]"
-                      aria-label="Delete photo"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Collage Style Picker */}
-            <div className="space-y-2">
+            {/* Collage Style Picker & Main Focus Preview */}
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#4a5372]">
                   <LayoutGrid className="h-3.5 w-3.5 text-[#c44b55]" />
@@ -331,17 +300,17 @@ export function PhotoGallery({
               </div>
 
               {/* Collage Preview */}
-              <div className="overflow-hidden rounded-2xl border-2 border-[#e9dfc9] bg-[#f6efe1] p-2">
+              <div className="overflow-hidden rounded-2xl border-2 border-[#e9dfc9] bg-[#f6efe1] p-2.5">
                 {previewUrl ? (
                   <img
                     src={previewUrl}
                     alt="Collage preview"
-                    className={`mx-auto max-h-72 w-auto rounded-xl object-contain transition-opacity ${
+                    className={`mx-auto max-h-[55vh] w-auto rounded-xl object-contain transition-opacity ${
                       generating ? 'opacity-60' : 'opacity-100'
                     }`}
                   />
                 ) : (
-                  <div className="flex h-48 items-center justify-center text-xs font-bold text-[#4a5372]">
+                  <div className="flex h-56 items-center justify-center text-xs font-bold text-[#4a5372]">
                     <Sparkles className="mr-1.5 h-4 w-4 text-[#c44b55]" />
                     Creating collage…
                   </div>
